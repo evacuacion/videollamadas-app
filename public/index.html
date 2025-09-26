@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Video Teach</title>
+    
+</head>
+<body>
+  <div id="logo">
+    <img src="logos/logo.png">
+  </div>  
+
+    <div id="video-container">
+        <video id="localVideo" autoplay muted></video>
+        <video id="remoteVideo" autoplay></video>    
+    </div>
+    <div id="menu-flotante">
+      <button class="toggle-btn" data-panel="chat-container"><img src="/logos/chat.png"></button>
+      <button class="toggle-btn" data-panel="controles-pizarra"><img src="/logos/pizarra.png"></button>
+      <button class="toggle-btn" data-panel="acordes"><img src="/logos/guitar.png"></button>
+
+      <button id="toggle-cam" class="toggle-btn"><img src="logos/desactivarCam.png" alt="Cámara"></button>
+      <button id="toggle-mic" class="toggle-btn"><img src="logos/desactivarMic.png" alt="Micrófono"></button>
+
+      
+
+    </div>
+
+    <div id="chat-container" class="panel oculto">
+      <div class="drag-handle">Chat</div>
+      <div class="panel-content">
+        <textarea id="chat" rows="10" cols="40" readonly></textarea><br>
+        <input type="text" id="mensaje" placeholder="Escribe aquí..." />
+        <button id="btnEnviar">Enviar</button>
+      </div> 
+    </div>
+    
+
+    <div id="controles-pizarra" class="panel oculto">
+      <div class="drag-handle">Pizarra</div>
+      <div class="panel-content">
+
+        <label>Color:
+          <input type="color" id="color" value="#000000">
+        </label>
+        <label>Grosor:
+          <input type="range" id="grosor" min="1" max="10" value="2">
+        </label>
+
+        <canvas id="pizarra" width="800" height="500" style="border:1px solid #000;"></canvas>
+
+        <button id="borrar-pizarra">Borrar</button>
+        </div>
+    </div>
+    
+
+    <!-- SELECTOR DE ACORDES -->
+
+    <div id="acordes" class="panel oculto">
+
+      <div class="drag-handle">Acordes</div>
+      <div class="panel-content">
+
+        <label for="acorde">Selecciona un acorde:</label>
+        <select id="acorde">
+          <option value="C">Do (C)</option>
+          <option value="D">Re (D)</option>
+          <option value="E">Mi (E)</option>
+          <option value="F">Fa (F)</option>
+          <option value="G">Sol (G)</option>
+          <option value="A">La (A)</option>
+          <option value="B">Si (B)</option>
+          <option value="Cm">Dom (Cm)</option>
+          <option value="Dm">Rem (Dm)</option>
+          <option value="Em">Mim (Em)</option>
+          <option value="Fm">Fam (Fm)</option>
+          <option value="Gm">Solm (Gm)</option>
+          <option value="Am">Lam (Am)</option>
+          <option value="Bm">Sim (Bm)</option>
+        </select>
+
+        <div id="acorde-preview" style="text-align:center; margin-top:10px;">
+            <img id="imagen-acorde" src="" alt="Diagrama del acorde" style="max-height: 200px; display: none;">
+        </div>
+          
+        <button id="enviarAcorde">Enviar acorde</button>
+        </div>
+    </div>
+      
+</body>
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+
+</html>

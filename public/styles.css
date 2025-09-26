@@ -1,0 +1,141 @@
+/*Generales*/
+
+body {
+  margin: 0;
+  background-color: #201f1f;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+#logo {
+  position: absolute;
+  top: 10px;
+  left: 50px;
+  width: 130px; /* ajusta el tamaño según el diseño */
+  height: 130px;
+  z-index: 100;
+}
+
+#logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/*VIDEO*/
+#video-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  gap: 20px;
+  background-color: #201f1f;
+  position: relative;
+}
+
+#video-container video {
+  width: 48%;
+  max-width: 90vh;
+  border-radius: 12px;
+  border: 3px solid #444;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  object-fit: cover;
+}
+
+/*Menu flotante*/
+#menu-flotante {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 10;
+}
+
+.toggle-btn {
+  background-color: #ffffff;
+  border: none;
+  width: 60px; 
+  height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.toggle-btn img {
+  width: 90%;
+  height: 90%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/*div Chat pizarra acordes*/
+.panel {
+  position: absolute;
+  background-color: rgba(28, 28, 28, 0.8);
+  color: rgb(245, 245, 245);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  z-index: 20;
+  padding: 1rem;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+  cursor: default; 
+  top: 15%;
+  right: auto;
+  
+}
+
+.oculto {
+  display: none;
+}
+
+.drag-handle {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 0.5rem;
+  cursor: move;
+  border-bottom: 1px solid #444;
+  font-weight: bold;
+  user-select: none;
+  border-radius: 10px 10px 0 0;
+}
+
+/*ESTILOS DE PIZARRA*/
+#pizarra {
+    display: block;
+    margin: 20px auto;
+    background-color: #fff;
+    cursor: crosshair;
+  }
+  #controles-pizarra {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  
+  #controles-pizarra label {
+    margin: 0 15px;
+    font-weight: bold;
+  }
+
+  /*ESTILOS DE SELECTOR DE ACORDES*/
+  #acordes {
+    margin: 20px auto;
+    text-align: center;
+  }
+  
+  #acordes select,
+  #acordes button {
+    margin-left: 10px;
+    font-size: 16px;
+    padding: 5px;
+  }
+  
+    
